@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNITY EARNINGS CLUB</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f6fc;
+  color: #20243a;
+}
+
+header {
+  background: linear-gradient(120deg,#5146e5,#8b5cf6);
+  color: white;
+  padding: 25px 18px;
+  border-radius: 0 0 25px 25px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.profile {
+  background: #ffffff30;
+  padding: 9px 12px;
+  border-radius: 20px;
+}
+
+.welcome {
+  margin-top: 25px;
+}
+
+.welcome h2 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.welcome p {
+  opacity: .85;
+  font-size: 13px;
+}
+
+.container {
+  padding: 18px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: -2px;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 16px;
+  box-shadow: 0 3px 15px #00000008;
+}
+
+.card small {
+  color: #777;
+}
+
+.card h2 {
+  margin-top: 10px;
+  color: #6249e9;
+  font-size: 25px;
+}
+
+.section-title {
+  margin: 25px 0 14px;
+  font-size: 19px;
+}
+
+.progress-box {
+  background: white;
+  padding: 18px;
+  border-radius: 16px;
+  margin-top: 15px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.progress {
+  height: 10px;
+  background: #e9e7f8;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg,#5146e5,#b34fe8);
+  transition: .3s;
+}
+
+.task {
+  background: white;
+  padding: 16px;
+  border-radius: 15px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.task h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.task p {
+  font-size: 12px;
+  color: #888;
+}
+
+.reward {
+  color: #6549e8;
+  font-weight: bold;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+button {
+  border: none;
+  background: linear-gradient(120deg,#5146e5,#9256ed);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.admin {
+  background: white;
+  padding: 18px;
+  border-radius: 16px;
+  margin-top: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  outline: none;
+}
+
+.admin button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #888;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div class="logo">🤝 UNITY CLUB</div>
+    <div class="profile">👤 Member</div>
+  </div>
+
+  <div class="welcome">
+    <h2>Welcome Back! 👋</h2>
+    <p>Together We Watch, Together We Earn!</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="stats">
+    <div class="card">
+      <small>👥 Total Members</small>
+      <h2>100</h2>
+    </div>
+
+    <div class="card">
+      <small>💰 My Earnings</small>
+      <h2>₹0.00</h2>
+    </div>
+
+    <div class="card">
+      <small>📺 Daily Target</small>
+      <h2>70 Ads</h2>
+    </div>
+
+    <div class="card">
+      <small>✅ Completed Tasks</small>
+      <h2 id="completed">0</h2>
+    </div>
+  </div>
+
+  <div class="progress-box">
+    <div class="progress-info">
+      <b>Daily Ads Progress</b>
+      <b id="progressText">0 / 70</b>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">📋 Available Tasks</h2>
+
+  <div id="taskList"></div>
+
+  <div class="admin">
+    <h3>🔐 Admin Panel (Demo)</h3>
+    <p style="font-size:12px;color:#888;margin-top:7px">
+      Admin mode is for frontend testing only.
+    </p>
+
+    <button onclick="toggleAdmin()" id="adminToggle">
+      Open Admin Mode
+    </button>
+
+    <div id="adminArea" class="hidden">
+      <h3 style="margin-top:18px">➕ Add New Task</h3>
+
+      <input id="taskName" placeholder="Enter Task Name">
+
+      <input id="taskReward" type="number"
+        placeholder="Enter Reward">
+
+      <button onclick="addTask()">Add Task</button>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  UNITY EARNINGS CLUB © 2026<br>
+  100 Members • One Team • Equal Share
+</footer>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("unityTasks")) || [
+  {name:"Daily Welcome Task",reward:5,done:false},
+  {name:"Community Check-in",reward:10,done:false},
+  {name:"Join Telegram Channel",reward:5,done:false}
+];
+
+let adminOpen = false;
+
+function saveTasks() {
+  localStorage.setItem("unityTasks",JSON.stringify(tasks));
+}
+
+function showTasks() {
+  let list = document.getElementById("taskList");
+  list.innerHTML = "";
+
+  tasks.forEach((task,index) => {
+    list.innerHTML += `
+      <div class="task">
+        <div>
+          <h3>${escapeHTML(task.name)}</h3>
+          <p>Complete this task to earn</p>
+          <div class="reward">+${Number(task.reward)} Points</div>
+        </div>
+
+        <button onclick="completeTask(${index})"
+          ${task.done ? "disabled" : ""}>
+          ${task.done ? "Completed" : "Complete"}
+        </button>
+      </div>
+    `;
+  });
+
+  updateProgress();
+}
+
+function completeTask(index) {
+  if(tasks[index].done) return;
+
+  tasks[index].done = true;
+  saveTasks();
+  showTasks();
+}
+
+function updateProgress() {
+  let total = tasks.filter(t=>t.done).length;
+
+  document.getElementById("completed").innerText = total;
+  document.getElementById("progressText").innerText =
+    total + " / 70";
+
+  document.getElementById("progressBar").style.width =
+    Math.min(total/70*100,100) + "%";
+}
+
+function toggleAdmin() {
+  adminOpen = !adminOpen;
+
+  document.getElementById("adminArea").classList.toggle(
+    "hidden",!adminOpen
+  );
+
+  document.getElementById("adminToggle").innerText =
+    adminOpen ? "Close Admin Mode" : "Open Admin Mode";
+}
+
+function addTask() {
+  let name = document.getElementById("taskName").value.trim();
+  let reward = Number(document.getElementById("taskReward").value);
+
+  if(!name || !Number.isFinite(reward) || reward <= 0) {
+    alert("Please enter valid task details!");
+    return;
+  }
+
+  tasks.push({
+    name:name,
+    reward:reward,
+    done:false
+  });
+
+  saveTasks();
+  showTasks();
+
+  document.getElementById("taskName").value = "";
+  document.getElementById("taskReward").value = "";
+
+  alert("New task added!");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+showTasks();
+</script>
+
+</body>
+  </html>
+  
